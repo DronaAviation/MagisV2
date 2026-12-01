@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Status** | **Closed - pending commit** ( 16 Nov 2026; wiki repo committed separately ) |
+| **Status** | **Closed** in `2ed03fc` ( 16 Nov 2026; wiki repo committed separately ) |
 | **Mode** | `docs` |
 | **Branch** | `BugFix-June26` |
 | **Target** | `PRIMUS_X2_v1` ( used only to compile the wiki examples ) |

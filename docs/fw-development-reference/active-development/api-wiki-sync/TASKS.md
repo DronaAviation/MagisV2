@@ -8,11 +8,11 @@ Read this block first in a new session; read only the task it points to.
 
 | | |
 |---|---|
-| **Current task** | **Closed - pending commit** ( 16 Nov 2026 ) |
-| **Next step** | The user commits both repos ( messages in `.git/MAGISV2_COMMIT_MSG.txt` and `MagisV2.wiki/.git/MAGISV2_COMMIT_MSG.txt` ). The next `pluto-commit` or `pluto-grill` run fills in the hash. Follow-ups: `/pluto-grill fix` from FINDINGS ( F14, F17 first ); F12 hardware check. |
+| **Current task** | **Closed** in `2ed03fc` ( 16 Nov 2026 ) |
+| **Next step** | Committed in `2ed03fc` ( firmware repo ); the wiki repo was committed separately. Follow-ups: `/pluto-grill fix` from FINDINGS ( F14, F17 first ); F12 hardware check. |
 | **Open questions** | F12 ( `GPIO_15` / ESP enable on one net ) needs the schematic or a bench test; `pwmOutputPorts [ 12 ]` bound ( CHANGES task 17, unverified ). |
 | **Blocked on** | nothing |
-| **Last updated** | 2026-11-16 |
+| **Last updated** | 2026-12-01 |
 
 ## Summary
 

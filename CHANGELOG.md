@@ -5,7 +5,7 @@ All notable changes to MagisV2 firmware are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [v4.0.0] - 2026-07-21
+## [v4.0.0] - 2026-12-01
 
 Consolidates all work merged into `main` since `v3.0.0`. Highlights: a unified
 non-blocking OLED subsystem, a WS2812B RGB LED API on a selectable data pin,
@@ -150,7 +150,7 @@ that removes all legacy STM32F10x support.
   ( alt-hold deadband, 1460-1540 ), and waits otherwise. It sets the climb height once per arm. A queued take-off
   is dropped after 2 s of refused arming ( calibrating, critical battery ) and, for user code, at a real Developer
   Mode switch-off. `Command_Land` is ignored while a flip runs. Wiki: `docs/API/FC_CONTROL_API_WIKI.md`.
-- **Firmware version** bumped to 3.15.11 (API 1.8.9) over this release: 3.5.0 for
+- **Firmware version** bumped to 4.0.0 (API 1.8.10) over this release: 3.5.0 for
   the RC pilot override, 3.6.0 for the landing fix, 3.7.0 for the barometer
   compensation and altitude-hold fixes, 3.8.0 for altitude-hold setpoint
   shaping, 3.8.1 for the flip fix under setpoint shaping, 3.9.0 for the laser
@@ -164,7 +164,8 @@ that removes all legacy STM32F10x support.
   temperature in `Sensor_Get`, 3.15.4 for the measured rate in `Estimate_Get`, 3.15.5 for `RcCommand_Get ( )`, 3.15.6 for the flight status values,
   3.15.7 for `setDefault_PIDProfile ( )`, 3.15.8 for the `setDesiredAngle` roll / pitch tilt, 3.15.9 for the
   `setDesiredRate` stick rates, 3.15.10 for `Failsafe_enable ( )`, 3.15.11 for the `Monitor_Print` decimals, 3.15.12 for the `Oled_Print ( )`
-  linkage fix.
+  linkage fix, and 4.0.0 for the release itself ( major: the saved-settings reset and the
+  breaking API behaviour changes below ).
   API 1.4.1 is behaviour only: `Oled_Update` / `Oled_display_Update` now queue the frame.
   API 1.6.0 adds `DesiredAngle_setRelative` and changes how a user yaw target is held ( see Added / Fixed ).
   API 1.7.0 changes when `Command_TakeOff`, `Command_Land` and `Command_Flip` act ( see Changed / Fixed ).
@@ -180,6 +181,8 @@ that removes all legacy STM32F10x support.
   API 1.8.8 is behaviour only: `Failsafe_enable ( X )` changes only the failsafe named ( see Fixed ).
   API 1.8.9 is behaviour only: `Monitor_Print / Monitor_Println` print every decimal, `precision` is 0 to 4, and texts
   are cut at 255 characters ( see Fixed ).
+  API 1.8.10 is a linkage fix only: `Oled_Print ( )` is declared `extern "C"` so user code can call it; no
+  signature or behaviour change and the flashed image is unchanged ( see Fixed ).
   The API patch bumps reflect behaviour changes only: 1.3.1 for
   `RcCommand_Set`'s pilot override, 1.3.2 for Z setpoints
   (`DesiredPosition_set*`, take-off) now being flown at the bounded climb /
